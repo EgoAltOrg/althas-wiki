@@ -376,17 +376,59 @@ def test_non_image_leading_embed_is_never_seeded(tmp_path):
         assert not (content / "assets").exists(), embed
 
 
-def test_published_page_without_image_is_left_alone(tmp_path):
-    """Seeding is for brand-new pages only: a page already in content/ that has
-    no image: keeps having none, whatever its source embeds."""
-    fm, _, content = _sync_one(
+def test_published_page_without_image_takes_source_portrait(tmp_path):
+    """Debugger #57: a page first published without art never got one, because
+    seeding ran only when no content/ file existed, and the embed was stripped
+    from the body. A published page with no image: now takes the source's
+    leading portrait on the next sync."""
+    fm, body, content = _sync_one(
         tmp_path,
         "---\ntitle: Thea\nkind: person\n---\n\n![[thea.jpg|320]]\n\nBody.\n",
         dest_text="---\ntitle: Thea\n---\n\nOld.\n",
         asset_name="thea.jpg",
     )
+    assert sync.extract_image_block(fm) == "image: thea.jpg", "portrait not seeded"
+    assert (content / "assets" / "thea.jpg").read_bytes() == b"portrait", "asset not copied"
+    assert "thea.jpg" not in body, "leading embed left in the body"
+
+
+def test_published_page_without_image_or_portrait_stays_bare(tmp_path):
+    """A published page with no image: and no leading portrait in its source
+    still has no image: after a sync."""
+    fm, _, content = _sync_one(
+        tmp_path,
+        "---\ntitle: Thea\nkind: person\n---\n\nBody.\n",
+        dest_text="---\ntitle: Thea\n---\n\nOld.\n",
+    )
     assert sync.extract_image_block(fm) is None
-    assert not (content / "assets" / "thea.jpg").exists()
+    assert not (content / "assets").exists()
+
+
+def test_renamed_page_without_image_takes_source_portrait(tmp_path):
+    """The rename fallback carries from an old destination; when that old file
+    has no image: either, the source's leading portrait still seeds one."""
+    root = tmp_path
+    setting = root / "campaign" / "setting"
+    art = root / "campaign" / "raw" / "character-art"
+    content = root / "content"
+    for d in (setting, art, content / "npcs"):
+        d.mkdir(parents=True, exist_ok=True)
+    (setting / "thea.md").write_text("---\ntitle: Thea\n---\n\n![[thea.jpg]]\n\nBody.\n")
+    (art / "thea.jpg").write_bytes(b"portrait")
+    (content / "npcs/old-thea.md").write_text("---\ntitle: Thea\n---\n\nOld.\n")
+    saved = (sync.ONTOS_SETTING, sync.CONTENT_DIR, sync.PAGE_MAP, sync.TITLES, sync.RENAMES, sync.PORTRAIT_DIR)
+    try:
+        sync.ONTOS_SETTING = setting
+        sync.CONTENT_DIR = content
+        sync.PAGE_MAP = {"thea.md": "npcs/thea.md"}
+        sync.TITLES = {"thea.md": "Thea"}
+        sync.RENAMES = {"npcs/thea.md": ["npcs/old-thea"]}
+        sync.PORTRAIT_DIR = art
+        dest = sync.sync_page("thea.md", "npcs/thea.md")
+    finally:
+        (sync.ONTOS_SETTING, sync.CONTENT_DIR, sync.PAGE_MAP, sync.TITLES, sync.RENAMES, sync.PORTRAIT_DIR) = saved
+    fm, _ = sync.split_frontmatter(dest.read_text())
+    assert sync.extract_image_block(fm) == "image: thea.jpg"
 
 
 def test_missing_portrait_is_reported(tmp_path):
@@ -395,6 +437,20 @@ def test_missing_portrait_is_reported(tmp_path):
     sync.MISSING_PORTRAITS.clear()
     fm, _, _ = _sync_one(
         tmp_path, "---\ntitle: Thea\nkind: person\n---\n\n![[nowhere.jpg|320]]\n\nBody.\n"
+    )
+    assert sync.extract_image_block(fm) is None
+    assert sync.MISSING_PORTRAITS == ["nowhere.jpg"]
+    sync.MISSING_PORTRAITS.clear()
+
+
+def test_missing_portrait_on_published_page_is_reported(tmp_path):
+    """A published page with no image: whose portrait file is not in
+    PORTRAIT_DIR is recorded too, so main() fails the sync loudly."""
+    sync.MISSING_PORTRAITS.clear()
+    fm, _, _ = _sync_one(
+        tmp_path,
+        "---\ntitle: Thea\nkind: person\n---\n\n![[nowhere.jpg|320]]\n\nBody.\n",
+        dest_text="---\ntitle: Thea\n---\n\nOld.\n",
     )
     assert sync.extract_image_block(fm) is None
     assert sync.MISSING_PORTRAITS == ["nowhere.jpg"]

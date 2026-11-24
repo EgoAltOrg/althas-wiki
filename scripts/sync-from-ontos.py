@@ -72,9 +72,10 @@ try:
 except ImportError:
     LINK_REWRITE = {}
 
-# Optional per-wiki knob: the folder a brand-new page's leading portrait embed
-# is copied in from (see seed_portrait). Wikis that place every image by hand
-# omit it, and new pages then publish without an image: until one is placed.
+# Optional per-wiki knob: the folder a leading portrait embed is copied in from
+# for a page with no image: yet (see seed_portrait). Wikis that place every
+# image by hand omit it, and such pages then publish without an image: until
+# one is placed.
 try:
     from sync_config import PORTRAIT_DIR  # noqa: E402
 except ImportError:
@@ -406,10 +407,12 @@ def leading_portrait(raw_body):
 
 
 def seed_portrait(filename):
-    """A brand-new page has no content/ file to carry image: from, so take it
-    from the source's leading portrait, copying the file in from PORTRAIT_DIR.
-    Fixed 2026-10-07: the filename used to be thrown away, so every new page
-    published without its portrait."""
+    """A page with no image: to carry forward (brand new, or published earlier
+    without art) takes it from the source's leading portrait, copying the file
+    in from PORTRAIT_DIR. Fixed 2026-10-07: the filename used to be thrown away,
+    so every new page published without its portrait. Debugger #57: seeding
+    used to run only when no content/ file existed, so a page first published
+    without art never got one."""
     if PORTRAIT_DIR is None:
         return None
     art = Path(PORTRAIT_DIR) / filename
@@ -493,7 +496,7 @@ def sync_page(src_name, dest_rel):
         marker_block = extract_marker_block(existing_fm)
         submap_block = extract_submap_block(existing_fm)
         image_block = extract_image_block(existing_fm)
-    if carry_src is None and portrait:
+    if image_block is None and portrait:
         image_block = seed_portrait(portrait)
 
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -610,7 +613,7 @@ def main(argv=None):
         print(f"  {name}")
 
     if MISSING_PORTRAITS:
-        print(f"\nERROR: new page portrait(s) not found in {PORTRAIT_DIR}, so the page has no image:")
+        print(f"\nERROR: leading portrait(s) not found in {PORTRAIT_DIR}, so the page has no image:")
         for name in MISSING_PORTRAITS:
             print(f"  {name}")
         return 1
