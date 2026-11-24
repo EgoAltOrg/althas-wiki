@@ -443,6 +443,20 @@ def test_missing_portrait_is_reported(tmp_path):
     sync.MISSING_PORTRAITS.clear()
 
 
+def test_missing_portrait_on_published_page_is_reported(tmp_path):
+    """A published page with no image: whose portrait file is not in
+    PORTRAIT_DIR is recorded too, so main() fails the sync loudly."""
+    sync.MISSING_PORTRAITS.clear()
+    fm, _, _ = _sync_one(
+        tmp_path,
+        "---\ntitle: Thea\nkind: person\n---\n\n![[nowhere.jpg|320]]\n\nBody.\n",
+        dest_text="---\ntitle: Thea\n---\n\nOld.\n",
+    )
+    assert sync.extract_image_block(fm) is None
+    assert sync.MISSING_PORTRAITS == ["nowhere.jpg"]
+    sync.MISSING_PORTRAITS.clear()
+
+
 def main():
     import inspect
     import shutil
