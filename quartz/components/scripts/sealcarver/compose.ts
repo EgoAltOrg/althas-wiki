@@ -70,6 +70,9 @@ interface Frame {
   // cross-circle overlap among shared-centre circles.
   clampInner?: number
   clampOuter?: number
+  // Shared-center auxiliaries only: where the empty gap just inside this circle's
+  // band starts. No ring or glyph lies between gapInner and clampInner.
+  gapInner?: number
   reach?: number // how far this circle's glyphs actually reach from its centre (core only)
 }
 
@@ -681,7 +684,11 @@ function layout(compound: CompoundSeal): { frames: Frame[]; view: string } {
     const width = node.placement === "inside" ? 128 : CONCENTRIC_BAND
     // A wider inter-band gap leaves room for a link sigil to sit cleanly in the
     // ring between two shared-centre circles instead of being pushed to the margin.
-    const gap = 54
+    // The link lies along the radius, so the gap must hold its full length: 106 here
+    // plus the band's 6 inset gives linkBox a 112 gap, room for a 92-long link (the
+    // satellite links' length) with 10 clear of the ring line on each side.
+    const gap = 106
+    const gapInner = outer
     outer += gap + width
     const ringOuter = outer
     frames[i] = {
@@ -700,6 +707,7 @@ function layout(compound: CompoundSeal): { frames: Frame[]; view: string } {
       // bands are disjoint, so no shared-centre circle can reach into another.
       clampInner: ringOuter - width + 6,
       clampOuter: ringOuter - 4,
+      gapInner,
     }
   })
 
@@ -748,11 +756,19 @@ function linkBox(edge: CompoundSeal["links"][number], frames: Frame[], u: string
   if (dist < 5) {
     const sf = radialSpan(f)
     const st = radialSpan(t)
-    const innerOuter = Math.min(sf.outer, st.outer) // outer edge of the inner circle
-    const outerInner = sf.outer >= st.outer ? sf.inner : st.inner // inner edge of the outer circle
+    // Seat the link in the empty gap just inside the OUTER circle of the pair. The
+    // span between the two circles holds any shared-center circle that sits between
+    // them (aux 2 linked to the core passes aux 1's band), so only this gap is
+    // guaranteed to hold no ring.
+    const out = sf.outer >= st.outer ? f : t
+    const outerInner = radialSpan(out).inner // inner edge of the outer circle
+    const innerOuter = out.gapInner ?? Math.min(sf.outer, st.outer) // start of the gap below it
     const gapMid = (innerOuter + outerInner) / 2
     const gapH = Math.max(16, outerInner - innerOuter)
-    const target = Math.min(130, gapH - 6)
+    // The sigil is turned to lie along the radius, so its WIDTH spans the gap: size
+    // by width, or a long arrow (transfer, fuse: ~3.6:1) overruns both rings. Keep
+    // 10 clear at each end: the gap can start right on the inner circle's ring line.
+    const target = Math.min(92, gapH - 20)
     const toIsOuter = st.outer >= sf.outer // the target circle is the outer one -> point outward
     const a = (35 * Math.PI) / 180
     return {
@@ -762,7 +778,7 @@ function linkBox(edge: CompoundSeal["links"][number], frames: Frame[], u: string
       cy: f.cy - gapMid * Math.cos(a),
       target,
       rot: 35 + (toIsOuter ? -90 : 90),
-      fit: "h",
+      fit: "w",
     }
   }
   // Satellite link: one endpoint is the core (it carries satAngles), the other a
