@@ -8,17 +8,17 @@ pronouns: he/him
 image: silas.jpg
 ---
 
-**Summary**: An old Infernis who travels with [[barnabas|Barnabas]]'s caravan and keeps an owl.
+**Summary**: An old Infernis of [[barnabas|Barnabas]]'s caravan who keeps a small white owl.
 
 ---
 
 ## Appearance
 
-An old Infernis with gray-blue skin, swept-back horns, and white hair and beard. He wears a white shirt under a dark vest, and a small white owl perches on his hand.
+An old, gray-blue Infernis with swept-back horns and white hair and beard, in a white shirt and dark vest, with a small white owl perched on his hand.
 
 ## History
 
-The party found him awake in the glass room of [[fustierhall|Fustierhall]] with his owl. He told them the true count of the missing caravan, eleven, and went with them through the house until [[caz-the-wanderer|Caz]] sent him back to the caravan.
+He was the first of the caravan the party found in [[fustierhall|Fustierhall]], awake in the glass room with his owl, and he gave them the true count of the missing: eleven. He went with them through the house and helped bring [[miriam|Miriam]] out of her trance, until [[caz-the-wanderer|Caz]] sent him back to the caravan.
 
 ## Related pages
 

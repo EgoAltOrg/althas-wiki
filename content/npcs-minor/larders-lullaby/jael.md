@@ -8,17 +8,17 @@ pronouns: she/her
 image: jael.png
 ---
 
-**Summary**: An Infernis who guards [[barnabas|Barnabas]]'s caravan.
+**Summary**: An Infernis guard of [[barnabas|Barnabas]]'s caravan who fights in plate.
 
 ---
 
 ## Appearance
 
-An Infernis with red skin, small horns and black hair tied up. She wears plate armor over a red tabard with a black cloak, and carries a longsword.
+A red-skinned Infernis with small horns and black hair tied up, in plate armor over a red tabard and a black cloak, with a longsword.
 
 ## History
 
-The party found her in the cells beneath [[fustierhall|Fustierhall]]. [[caz-the-wanderer|Caz]] freed her and sent her back to the caravan.
+She and [[boaz|Boaz]], the caravan's two guards, were locked in the cells beneath [[fustierhall|Fustierhall]] when the party found them. [[caz-the-wanderer|Caz]] freed them both and sent them back to the caravan.
 
 ## Related pages
 

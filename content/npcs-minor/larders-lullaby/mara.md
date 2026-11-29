@@ -8,17 +8,17 @@ pronouns: she/her
 image: mara.png
 ---
 
-**Summary**: An Infernis fortune-teller who travels with [[barnabas|Barnabas]]'s caravan.
+**Summary**: A masked Infernis fortune-teller of [[barnabas|Barnabas]]'s caravan.
 
 ---
 
 ## Appearance
 
-An Infernis with red skin, horns and a red tail. She wears a black mask, roses in her hair, and a red-and-black gown hemmed with roses.
+A red-skinned Infernis with horns and a red tail, in a black mask and a red-and-black gown hemmed with roses, with roses in her hair.
 
 ## History
 
-The duke held her frozen in his den beneath [[fustierhall|Fustierhall]]. When the party reached the den on the morning of Adventus 26, 366 VR, [[caz-the-wanderer|Caz]] sent her back to the caravan.
+The duke kept her frozen in his den beneath [[fustierhall|Fustierhall]]. When the party reached the den on the morning of Adventus 26, 366 VR, he was standing over her. Once [[uriel-kenan|Uriel]] had taken the duke's head, [[caz-the-wanderer|Caz]] sent her back to the caravan.
 
 ## Related pages
 

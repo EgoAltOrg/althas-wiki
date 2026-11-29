@@ -16,7 +16,7 @@ A tall, faceless figure in deep red robes. A hood falls over where a head should
 
 ### Powers
 
-Sloth stills what it touches. It froze people in time inside Fustierhall, the duke's father and mother and his lover among them, and the stranger Caz. When it rose, it froze Uriel the same way. [[divine-relics#Manus Intactae|The Manus Intactae]], a relic of House von Fustier, broke that stillness on Caz.
+Sloth stills what it touches. Inside Fustierhall it froze people in time: the duke's father, mother and lover, and the stranger Caz. When it rose, it froze Uriel the same way. [[divine-relics#Manus Intactae|The Manus Intactae]], a relic of House von Fustier, broke that stillness on Caz.
 
 ## History
 

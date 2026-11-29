@@ -8,17 +8,17 @@ pronouns: he/him
 image: boaz.png
 ---
 
-**Summary**: An Infernis who guards [[barnabas|Barnabas]]'s caravan.
+**Summary**: An Infernis guard of [[barnabas|Barnabas]]'s caravan who carries a greatsword.
 
 ---
 
 ## Appearance
 
-An Infernis with long black hair, curled horns and a red tail. He wears a brown tunic open over a scarred chest, a dark cloak and a pauldron, and carries a greatsword with hooked guards.
+A scarred Infernis with long black hair, curled horns and a red tail, in a brown tunic open at the chest, a dark cloak and a pauldron, with a hook-guarded greatsword.
 
 ## History
 
-The party found him in the cells beneath [[fustierhall|Fustierhall]]. [[caz-the-wanderer|Caz]] freed him and sent him back to the caravan.
+The party found him in the cells beneath [[fustierhall|Fustierhall]] with [[jael|Jael]], the caravan's other guard. [[caz-the-wanderer|Caz]] freed them both and sent them back to the caravan.
 
 ## Related pages
 

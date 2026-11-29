@@ -8,13 +8,13 @@ pronouns: he/him
 image: lemuel.jpg
 ---
 
-**Summary**: An Infernis boy who travels with [[barnabas|Barnabas]]'s caravan.
+**Summary**: A young Infernis boy of [[barnabas|Barnabas]]'s caravan, with a long curling tail.
 
 ---
 
 ## Appearance
 
-A small Infernis boy with purple skin, black hair, yellow eyes and a long curling tail. He wears a loose yellow tunic.
+A small, purple-skinned Infernis boy with black hair, yellow eyes and a long curling tail, in a loose yellow tunic.
 
 ## History
 

@@ -8,17 +8,17 @@ pronouns: she/her
 image: tamar.jpg
 ---
 
-**Summary**: An Infernis trader who travels with [[barnabas|Barnabas]]'s caravan.
+**Summary**: An Infernis trader of [[barnabas|Barnabas]]'s caravan, with a long dark braid.
 
 ---
 
 ## Appearance
 
-An Infernis with lavender skin, curled horns and a long dark braid. She wears a white shirt with full sleeves under a black vest.
+A lavender-skinned Infernis with curled horns and a long dark braid, in a full-sleeved white shirt under a black vest.
 
 ## History
 
-The party found her in the chapel beneath [[fustierhall|Fustierhall]] with [[zebedee|Zebedee]], arguing whether to flee or to save the others. [[caz-the-wanderer|Caz]] sent them both back to the caravan.
+She and [[zebedee|Zebedee]] were in the chapel beneath [[fustierhall|Fustierhall]], arguing over whether to run or to go back for the others, when the party found them. [[caz-the-wanderer|Caz]] sent them both back to the caravan.
 
 ## Related pages
 

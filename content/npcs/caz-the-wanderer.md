@@ -19,7 +19,7 @@ The party met Caz at the door of [[fustierhall|Fustierhall]] on Adventus 25, 366
 
 ### Fustierhall
 
-Through that night the party found him deep in the manor's cellars, frozen in time in a chained cage over iron spikes. [[sloth|Sloth]] had caught him while he was trying to protect the caravan's head, [[barnabas|Barnabas]]. The party put [[divine-relics#Manus Intactae|the Manus Intactae]], the relic of House von Fustier, on him, and the stillness broke: the relic worked on him because he has holy blood. Caz stepped out of the cage without crossing the space between, smashed the mirror the duke spoke through, and sent every caravan member the party had found back to the caravan the same way, Barnabas's body with them.
+Through that night the party found him deep in the manor's cellars, frozen in time in a chained cage over iron spikes. [[sloth|Sloth]] had caught him while he was trying to protect the caravan's head, [[barnabas|Barnabas]]. The party put [[divine-relics#Manus Intactae|the Manus Intactae]], the relic of House von Fustier, on him, and the stillness broke: the relic worked on him because he has holy blood. Caz stepped out of the cage without crossing the space between, smashed the mirror the duke spoke through, and sent every caravan member the party had found back to the caravan the same way. Further down, in the coffin rooms, the party found Barnabas dead, and Caz sent his body after them.
 
 On the stairs down he asked the party whether they knew of the Threnodites, and said he had not known the von Fustiers to be Threnodites. When [[uriel-kenan|Uriel]] began to piece it together, Caz called him by another name: "Too soon for you to worry about this, Aleksandr."
 

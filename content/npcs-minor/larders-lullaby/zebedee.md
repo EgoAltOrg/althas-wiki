@@ -8,17 +8,17 @@ pronouns: he/him
 image: zebedee.jpg
 ---
 
-**Summary**: An Infernis trader who travels with [[barnabas|Barnabas]]'s caravan.
+**Summary**: A broad Infernis trader of [[barnabas|Barnabas]]'s caravan.
 
 ---
 
 ## Appearance
 
-A broad Infernis with red-brown skin and long curved horns. He wears white robes and a head wrap with a green sash, and curled-toe slippers.
+A broad, red-brown Infernis with long curved horns, in white robes, a head wrap with a green sash and curled-toe slippers.
 
 ## History
 
-The party found him in the chapel beneath [[fustierhall|Fustierhall]] with [[tamar|Tamar]], arguing whether to flee or to save the others. [[caz-the-wanderer|Caz]] sent them both back to the caravan.
+The party found him in the chapel beneath [[fustierhall|Fustierhall]] with [[tamar|Tamar]], the two of them arguing over whether to flee or to stay and save the others. [[caz-the-wanderer|Caz]] settled it by sending them both back to the caravan.
 
 ## Related pages
 

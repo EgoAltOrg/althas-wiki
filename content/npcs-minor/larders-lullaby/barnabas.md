@@ -9,17 +9,17 @@ died: 366 VR
 image: barnabas.jpg
 ---
 
-**Summary**: An old Infernis who led a caravan on the road to Jestha.
+**Summary**: The old Infernis at the head of a caravan bound for Jestha, who died beneath [[fustierhall|Fustierhall]] in 366 VR.
 
 ---
 
 ## Appearance
 
-An old Infernis with ruddy skin, great curled ram horns and a white beard. He wears a purple robe with a gold-trimmed fur collar.
+An old, ruddy-skinned Infernis with great curled ram horns and a white beard, in a purple robe with a gold-trimmed fur collar.
 
 ## History
 
-The party found him dead in a coffin beneath [[fustierhall|Fustierhall]] on the morning of Adventus 26, 366 VR. [[sloth|Sloth]] had caught [[caz-the-wanderer|Caz]] while Caz was trying to protect him. Caz sent his body back to the caravan.
+His caravan went into [[fustierhall|Fustierhall]], and the stranger [[caz-the-wanderer|Caz]] went in after it. [[sloth|Sloth]] froze Caz as he tried to shield the old man. On the morning of Adventus 26, 366 VR, the party found Barnabas dead in a coffin beneath the manor, and Caz sent his body back to the caravan.
 
 ## Related pages
 

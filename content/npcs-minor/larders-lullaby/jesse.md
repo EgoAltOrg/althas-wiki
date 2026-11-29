@@ -8,17 +8,17 @@ pronouns: he/him
 image: jesse.jpg
 ---
 
-**Summary**: An Infernis boy who travels with [[barnabas|Barnabas]]'s caravan.
+**Summary**: A young Infernis boy of [[barnabas|Barnabas]]'s caravan who carries a wooden sword.
 
 ---
 
 ## Appearance
 
-A small Infernis boy with purple skin and short horns. He wears a green capelet over a brown vest and carries a wooden sword.
+A small, purple-skinned Infernis boy with short horns, in a green capelet over a brown vest, with a wooden sword.
 
 ## History
 
-The party found him asleep in the nursery of [[fustierhall|Fustierhall]] with [[lemuel|Lemuel]]. Woken, the children fought to be put back to bed until a little white bear calmed them. He followed the party until [[caz-the-wanderer|Caz]] sent him back to the caravan.
+The party found him asleep in the nursery of [[fustierhall|Fustierhall]] with [[lemuel|Lemuel]], beside the boys' drawings of the creature that hunted the house. Woken, the two fought to be put back to bed until a little white bear calmed them. He followed the party until [[caz-the-wanderer|Caz]] sent him back to the caravan.
 
 ## Related pages
 

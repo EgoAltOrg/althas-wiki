@@ -8,17 +8,17 @@ pronouns: she/her
 image: miriam.jpg
 ---
 
-**Summary**: An Infernis musician who travels with [[barnabas|Barnabas]]'s caravan.
+**Summary**: An Infernis musician of [[barnabas|Barnabas]]'s caravan who plays the lute.
 
 ---
 
 ## Appearance
 
-An Infernis with lavender skin, curled horns and blue hair. She wears a red neckerchief, a brown blouse and a pink skirt, and carries a lute at her side.
+A lavender-skinned Infernis with curled horns and blue hair, in a red neckerchief, a brown blouse and a pink skirt, with a lute at her side.
 
 ## History
 
-The party found her in a trance in the guest bedroom of [[fustierhall|Fustierhall]], trying to mend her lute. [[rastaban|Ras]] mended it with his magic, and with [[silas|Silas]]'s help the party broke the trance. She stayed with them until [[caz-the-wanderer|Caz]] returned her to the caravan.
+The party found her in the guest bedroom of [[fustierhall|Fustierhall]], lost in a trance and still trying to mend her broken lute. [[rastaban|Ras]] mended it with his magic, and with [[silas|Silas]]'s help the party brought her out of the trance. She stayed with them until [[caz-the-wanderer|Caz]] returned her to the caravan.
 
 ## Related pages
 
