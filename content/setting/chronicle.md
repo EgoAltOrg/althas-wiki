@@ -1,6 +1,6 @@
 ---
 title: Chronicle
-current-date: "366-09-25"
+current-date: "366-09-26"
 ---
 
 **Summary**: The chronicle of Althas: a day-by-day record of what has happened, kept as the days pass and filled in as older truths come to light.
@@ -40,11 +40,17 @@ Gideon leaves for the [[the-holy-see|Holy See]] with Ambrose's head. The party r
 
 The party leaves Drinmery for [[jestha|Jestha]] with Pell, Yselda and [[jory-fenn|Jory Fenn]].
 
-## Treveth Arc
+## Larder's Lullaby
 
 ### Adventus 25, 366 VR
 
 A week down the road, at the crossroads where the road to the border towns parts from the old road to Jestha, the party meets [[d-the-bard|D, the Bard]]. They search the empty village of [[treveth|Treveth]] and meet [[caz-the-wanderer|Caz, the Wanderer]] at the door of [[fustierhall|Fustierhall]]. Driven by a face in the fog, they enter the manor. That same day in [[drinmery|Drinmery]], [[greed|Greed]] kills the gravekeeper [[aldous-pike|Aldous Pike]] in the convent churchyard and takes the headless body of [[ambrose-mourne|Ambrose Mourne]], which walks again.
+
+Through that night the party searches Fustierhall. They find the duke's family frozen in time, a caravan of [[infernis|Infernis]] travelers held in the house, and Caz frozen in a cage in the cellars, and they free him with [[divine-relics#Manus Intactae|the Manus Intactae]], the relic of House von Fustier.
+
+### Adventus 26, 366 VR
+
+At dawn, in a den beneath Fustierhall, the party kills Duke [[olgiard-von-fustier|Olgiard von Fustier]], the beast that hunted its halls. [[sloth|Sloth]] rises from his body and freezes [[uriel-kenan|Uriel]], and Caz carries it away. The caravan's head, [[barnabas|Barnabas]], is found dead; the rest of the caravan is sent back to D.
 
 ## Related pages
 

@@ -15,6 +15,8 @@ founded: 167 VR
 
 A nation of scholars and mages who broke away from [[voldaen|Voldaen]] to pursue arcane ambition, winning their independence by negotiated partition rather than the open war that had scarred the continent half a century earlier. Home to the continent's magic academies (Loreborne communities) and a magocratic industrial rise built on [[giants|Giant]] labor. Rival of [[voldaen|Voldaen]], supported the [[jesthaen|Jesthaen]] rebels.
 
+Magic items are one of Polaris's great exports: practical work powered by seals, like the scholar Mandragor's torch, which gives off a light only its bearer can see.
+
 See [[the-lodestar-pact|the Lodestar Pact]] for how Polaris won its independence, and [[giants|Giants]] for the Giants' role in Polaris society.
 
 ### The Giants of Polaris

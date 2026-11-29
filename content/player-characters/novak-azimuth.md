@@ -50,6 +50,10 @@ Leonard told him that House Azimuth holds a [[the-threnodies|Threnody]], which C
 
 That night the party killed the two guards over Leonard's body, and Novak took the ring from his hand. Father Tobias gave him Leonard's last words: protect his sisters, look into his mother's research, and find Lorkhan. In the battle at the convent, Leonard rose with the dead and fought to protect him. [[pell|Pell]] became his squire, and he and [[uriel-kenan|Uriel]] agreed to work together.
 
+### Fustierhall
+
+In [[fustierhall|Fustierhall]], Novak felt a chair in the entrance hall trying to make him sit, and knew the house was enchanted. He played the duke's lullaby on the music-room piano from its crossed-out sheet music, and helped hold [[uriel-kenan|Uriel]] when the beast tried to drag him into the dark. He came out of the duke's den holding [[divine-relics#Manus Intactae|the Manus Intactae]], the relic of House von Fustier, which can free Uriel from [[sloth|Sloth]]'s stillness.
+
 ## Relationships
 
 - **[[cornelia-azimuth|Cornelia Azimuth]]**: his mother, who fell facing Aldric Voldis in 358 VR.

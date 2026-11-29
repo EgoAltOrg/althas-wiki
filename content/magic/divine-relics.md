@@ -39,6 +39,14 @@ These Relics are extraordinarily powerful, passed down within families rather th
 
 [[house-azimuth|House Azimuth's]] own hereditary Relic is the Rule of The Divider, a weapon that takes a different form for each generation that carries it. That the House holds such a Relic is known; what it does is not, guarded as closely as the [[parashiel|Miracle]] it was granted alongside.
 
+### Manus Intactae
+
+![[von-fustier-relic.png|260]]
+
+House von Fustier's hereditary Relic is Manus Intactae, "the untouched hands": a pendant on a fine gold chain, two gold hands cupped together around a cluster of red crystals. It protects its bearer from the influence of otherworldly entities. The party found it in the desk of Duke [[olgiard-von-fustier|Olgiard von Fustier]]'s study in [[fustierhall|Fustierhall]] on the night of Adventus 25, 366 VR. Hung on the stranger [[caz-the-wanderer|Caz]], it broke the stillness [[sloth|Sloth]] had laid on him. [[player-characters/novak-azimuth|Novak]] carries it now.
+
+When its bearer takes a rest without clearing Hit Points or Stress, they gain a +2 bonus to attack and damage rolls until their next rest.
+
 ## Related pages
 
 - [[miracles|Miracles]]

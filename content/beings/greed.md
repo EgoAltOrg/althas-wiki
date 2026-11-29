@@ -23,3 +23,4 @@ On Adventus 25, 366 VR, in wind and rain, Greed came to the churchyard of the Co
 - [[aldous-pike|Aldous Pike]]
 - [[ambrose-mourne|Ambrose Mourne]]
 - [[convent-of-saint-trefan|Convent of Saint Trefan]]
+- [[sloth|Sloth]]

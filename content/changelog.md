@@ -4,6 +4,16 @@ title: Changelog
 
 What's new on the wiki, most recent first.
 
+## 2026-11-29
+
+- **Session four.** The [[chronicle|Chronicle]] now runs to Adventus 26, 366 VR, and the arc of the old road south has its name: Larder's Lullaby. [[fustierhall|Fustierhall]] tells the party's night in the manor, and the pages of [[caz-the-wanderer|Caz]], [[d-the-bard|D]] and the player characters gain their own Fustierhall stories.
+- **[[olgiard-von-fustier|Olgiard von Fustier]].** A new page for the last duke of House von Fustier, with his portraits.
+- **[[sloth|Sloth]].** A new page for the being that rose from the duke's body.
+- **Larder's Lullaby.** A new section of NPCs (Minor) for the Infernis caravan the party found in Fustierhall: [[barnabas|Barnabas]], [[mara|Mara]], [[silas|Silas]], [[miriam|Miriam]], [[jesse|Jesse]], [[lemuel|Lemuel]], [[naomi|Naomi]], [[boaz|Boaz]], [[jael|Jael]], [[zebedee|Zebedee]] and [[tamar|Tamar]].
+- **[[divine-relics|Divine Relics]]** gains the Manus Intactae, the Relic of House von Fustier.
+- **Drinmery, looking back.** [[drinmery|Drinmery]], [[immanuel-greene|Immanuel Greene]], [[guilmore-fleming|Guilmore Fleming]], [[house-fleming|House Fleming]], [[gideon|Gideon]], [[alys|Alys]], [[ambrose-mourne|Ambrose Mourne]], [[wick|Wick]] and [[the-threnodies|the Threnodies]] now say what the party pieced together about the town's last days.
+- **[[polaris|Polaris]]** names magic items among its great exports.
+
 ## 2026-11-22
 
 - **Session three.** The [[chronicle|Chronicle]] now runs to Adventus 25, 366 VR, and its days are now grouped by arc: Dead Men in Drinmery, then the Treveth Arc. The pages of everyone the party met or fought in Drinmery's last nights are updated: [[gideon|Gideon]], [[immanuel-greene|Immanuel Greene]], [[leonard-moore|Leonard Moore]], [[pell|Pell]], [[jory-fenn|Jory Fenn]], [[yselda-marrow|Yselda Marrow]], now known as a Syndic of the Guild, and the [[convent-of-saint-trefan|Convent of Saint Trefan]]. The player characters' pages gain their own Drinmery stories.

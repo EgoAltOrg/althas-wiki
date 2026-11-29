@@ -12,7 +12,7 @@ category: Scripture
 
 ## Description
 
-The courier [[malak|Malak]] carried one to Father [[ambrose-mourne|Tobias]] in [[drinmery|Drinmery]], and Father Tobias showed it to [[novak-azimuth|Novak]]. It reads: *"In holy hands, sin may yet become virtue."* According to [[leonard-moore|Leonard Moore]], [[house-azimuth|House Azimuth]] holds another, which [[cornelia-azimuth|Cornelia Azimuth]] spent much time researching.
+The courier [[malak|Malak]] carried one to Father [[ambrose-mourne|Tobias]] in [[drinmery|Drinmery]], and Father Tobias showed it to [[novak-azimuth|Novak]]. It reads: *"In holy hands, sin may yet become virtue."* After the priest's death, Count [[guilmore-fleming|Fleming]], who had paid for the fragment, let the party take it out of Drinmery, and [[uriel-kenan|Uriel]] carries it now. According to [[leonard-moore|Leonard Moore]], [[house-azimuth|House Azimuth]] holds another, which [[cornelia-azimuth|Cornelia Azimuth]] spent much time researching.
 
 ## Related pages
 

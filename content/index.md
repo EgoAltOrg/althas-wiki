@@ -160,6 +160,7 @@ All communities are available across nations, but some have unique aspects withi
 - [[the-ones-below|The Ones Below]]: the gods the One Above fought in the Divine Age, sealed away
 - [[the-faunus|The Faunus]]: the faith of the Wicklings of the Witherwild, as Althan scholars reconstruct it
 - [[greed|Greed]]: a being of red robes and many hands who killed Aldous Pike and walks in Ambrose Mourne's body
+- [[sloth|Sloth]]: a being of red robes that rose from the dead Duke of Fustierhall and was carried away by Caz
 - [[the-threnodies|The Threnodies]]: fragments of an ancient scripture, which some scholars believe are the last words of the One Above
 - [[splendor-magic|Splendor Magic]]: incantation-based magic as a favor granted, not generated
 - [[codex-magic|Codex Magic]]: seal-drawn magic that tears into the Source
@@ -209,6 +210,7 @@ All communities are available across nations, but some have unique aspects withi
 - [[yselda-marrow|Yselda Marrow]]: a Syndic of the Guild, once under cover as a clerk in Drinmery
 - [[d-the-bard|D, the Bard]]: a Caio fiddler met at the crossroads before Treveth
 - [[caz-the-wanderer|Caz, the Wanderer]]: a wanderer who looks like a man made of stars
+- [[olgiard-von-fustier|Olgiard von Fustier]]: the last duke of Fustierhall, who became the beast of his halls and died beneath them in 366 VR
 
 ## NPCs (Minor)
 

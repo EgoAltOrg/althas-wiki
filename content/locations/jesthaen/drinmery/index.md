@@ -72,7 +72,7 @@ Drinmery is wary of outsiders. During the [[jesthaen|Jesthaen]] war, [[lorkhan-o
 
 ## Inhabitants
 
-The city's Senator is Count [[guilmore-fleming|Fleming]], who still goes by his title from before the revolution. [[immanuel-greene|Immanuel Greene's]] hired guard kept its peace until Greene died at the convent on the night of Adventus 16, 366 VR, with nearly all his company. Among its people:
+The city's Senator is Count [[guilmore-fleming|Fleming]], who still goes by his title from before the revolution. [[immanuel-greene|Immanuel Greene's]] hired guard kept its peace until Greene died at the convent on the night of Adventus 16, 366 VR, with nearly all his company. Greene held warrant land west of the city and hired out his mercenary company, while Fleming and [[house-fleming|House Fleming]] held the city and its trade, and the two men's quarrel was common knowledge. Since Greene's death, Fleming holds Drinmery alone. Among its people:
 
 - [[aldous-pike|Aldous Pike]], gravekeeper of the convent churchyard, killed in the churchyard by [[greed|Greed]] on Adventus 25, 366 VR.
 - [[alys|Alys]], a grieving mother.
