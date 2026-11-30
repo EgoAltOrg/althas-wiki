@@ -182,6 +182,35 @@ def test_gm_role_opt_out_still_blocks_author_markers():
         assert t1, f"author marker must stay Tier 1 under role opt-out: {marker!r}"
 
 
+def test_session_citations_fail_the_gate():
+    # Debugger #81: an author-side citation of a session recap reached public
+    # prose on 12 pages (2026-11-29). Both shapes must fail the gate: the
+    # linked form, and the form check-broken-links --fix leaves after it
+    # de-links the citation.
+    for s in [
+        "Caz sent his body back (session four, [[../sessions/session-04-recap|the recap]]).",
+        "Caz sent his body back (session four, the recap).",
+        "He swore the oath (session 12).",
+        "see [[sessions/session-07-recap]]",
+    ]:
+        t1, t2 = csl.scan_text(s)
+        assert t1 or t2, f"a session citation must fail the gate: {s!r}"
+
+
+def test_ordinary_session_vocabulary_passes():
+    # Player-facing pages on the open-table wiki use 'session' as table
+    # vocabulary, and the Althas index uses it once; none of these is a citation.
+    for s in [
+        "## Big Questions (keep in mind every session)",
+        "one short rest a session; a long rest happens only at a sanctuary",
+        "A short Session 0 gets you one in an evening.",
+        "Sessions start and end at a safe sanctuary.",
+        "everyone plans the assault together out of session",
+    ]:
+        t1, t2 = csl.scan_text(s)
+        assert not t1 and not t2, f"clean prose should not flag: {s!r} -> {t1} {t2}"
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):

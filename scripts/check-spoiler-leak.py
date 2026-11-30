@@ -150,6 +150,17 @@ TIER2 = [
     r"\bpublicly (known|presents?|held|claimed)\b",
     r"\bnever (said|claimed|told) otherwise\b",
     r"\bthe rest is held\b",
+    # Session-citation leak class: an author-side pointer to a played session's
+    # recap ("(session four, [[../sessions/session-04-recap|the recap]])").
+    # Reached 12 public pages on 2026-11-29 (debugger #81). Covers the linked
+    # form and the form check-broken-links --fix leaves after it de-links the
+    # citation. Kept to the citation shapes: "every session", "Session 0" and
+    # "out of session" are table vocabulary on an open-table wiki.
+    r"\bsession-\d+\b",
+    r"\(\s*sessions? (?:\d+|zero|one|two|three|four|five|six|seven|eight|nine|ten"
+    r"|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen"
+    r"|nineteen|twenty)\b",
+    r"\brecaps?\b",
     # Workshop vocabulary that should not survive into finished player prose.
     r"\bhomebrew",
     r"\bplaceholder",
