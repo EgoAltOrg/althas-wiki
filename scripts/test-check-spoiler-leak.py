@@ -2,6 +2,7 @@
 """Unit tests for check-spoiler-leak.py's scanner.
 Run: python3 scripts/test-check-spoiler-leak.py"""
 import importlib.util
+import re
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location(
@@ -197,6 +198,25 @@ def test_session_citations_fail_the_gate():
         assert t1 or t2, f"a session citation must fail the gate: {s!r}"
 
 
+def test_each_session_citation_pattern_is_pinned():
+    # One sample per pattern that only that pattern catches, so deleting
+    # either pattern turns this test red.
+    path_only = [
+        "see [[../sessions/session-07-prep|the prep]]",
+        # The form an unaliased citation link de-links to (its target).
+        "Caz sent his body back (../sessions/session-04-recap).",
+    ]
+    paren_only = ["He swore the oath (session 12).", "It burned (session four, the recap)."]
+    path_rx = re.compile(r"\bsessions/session-\d+", re.IGNORECASE)
+    for s in path_only + paren_only:
+        _, t2 = csl.scan_text(s)
+        assert t2, f"a session citation must fail the gate: {s!r}"
+    for s in path_only:
+        assert all(path_rx.search(p) for _, p in csl.scan_text(s)[1]), s
+    for s in paren_only:
+        assert all(p.startswith("(") for _, p in csl.scan_text(s)[1]), s
+
+
 def test_ordinary_session_vocabulary_passes():
     # Player-facing pages on the open-table wiki use 'session' as table
     # vocabulary, and the Althas index uses it once; none of these is a citation.
@@ -206,6 +226,9 @@ def test_ordinary_session_vocabulary_passes():
         "A short Session 0 gets you one in an evening.",
         "Sessions start and end at a safe sanctuary.",
         "everyone plans the assault together out of session",
+        "Each session opens with a short recap of last week.",
+        "Grab the Session-0 walkthrough.",
+        "(Session 0 is optional for returning players.)",
     ]:
         t1, t2 = csl.scan_text(s)
         assert not t1 and not t2, f"clean prose should not flag: {s!r} -> {t1} {t2}"
