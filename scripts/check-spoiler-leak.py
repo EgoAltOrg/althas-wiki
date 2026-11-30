@@ -20,7 +20,9 @@ TWO TIERS:
     prose ("gm-only", "gm-notes", a bare "GM", "the truth is otherwise", etc.).
     Always a hard finding. NOT allowlistable, by design.
   - TIER 2 (secret-signaling phrases): language that MIGHT signal a hidden
-    secret ("secretly", "in reality", "not public", ...). A finding unless the
+    secret ("secretly", "in reality", "not public", ...), plus author-side
+    citations of a played session ("(session four", a sessions/ link path),
+    which share the same output label. A finding unless the
     exact (file, matched-phrase) pair is cleared in the wiki's
     spoiler-leak-allowlist.json with a human-written reason. That file sits in
     scripts/, or in the WIKI_CONFIG_DIR folder for a wiki whose config stays
@@ -150,6 +152,19 @@ TIER2 = [
     r"\bpublicly (known|presents?|held|claimed)\b",
     r"\bnever (said|claimed|told) otherwise\b",
     r"\bthe rest is held\b",
+    # Session-citation leak class: an author-side pointer to a played session's
+    # recap ("(session four, [[../sessions/session-04-recap|the recap]])").
+    # Reached 12 public pages on 2026-11-29 (debugger #81). Covers the linked
+    # form and the form check-broken-links --fix leaves after it de-links the
+    # citation: a link path into a sessions/ folder (an unaliased link
+    # de-links to its target), and a parenthetical "(session <N>" with N from
+    # 1 or one up to twenty. Session 0 is left out, and so are "every session",
+    # "out of session", "Session-0" and a plain "recap": all of them are table
+    # vocabulary on an open-table wiki.
+    r"\bsessions/session-\d+",
+    r"\(\s*sessions? (?:[1-9]\d*|one|two|three|four|five|six|seven|eight|nine|ten"
+    r"|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen"
+    r"|nineteen|twenty)\b",
     # Workshop vocabulary that should not survive into finished player prose.
     r"\bhomebrew",
     r"\bplaceholder",

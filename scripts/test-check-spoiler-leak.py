@@ -2,6 +2,7 @@
 """Unit tests for check-spoiler-leak.py's scanner.
 Run: python3 scripts/test-check-spoiler-leak.py"""
 import importlib.util
+import re
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location(
@@ -180,6 +181,57 @@ def test_gm_role_opt_out_still_blocks_author_markers():
     for marker in ["> [!gm-only] hidden", "this is GM-only", "the truth is otherwise"]:
         t1, _ = csl.scan_text(marker, role_off)
         assert t1, f"author marker must stay Tier 1 under role opt-out: {marker!r}"
+
+
+def test_session_citations_fail_the_gate():
+    # Debugger #81: an author-side citation of a session recap reached public
+    # prose on 12 pages (2026-11-29). Both shapes must fail the gate: the
+    # linked form, and the form check-broken-links --fix leaves after it
+    # de-links the citation.
+    for s in [
+        "Caz sent his body back (session four, [[../sessions/session-04-recap|the recap]]).",
+        "Caz sent his body back (session four, the recap).",
+        "He swore the oath (session 12).",
+        "see [[sessions/session-07-recap]]",
+    ]:
+        t1, t2 = csl.scan_text(s)
+        assert t1 or t2, f"a session citation must fail the gate: {s!r}"
+
+
+def test_each_session_citation_pattern_is_pinned():
+    # One sample per pattern that only that pattern catches, so deleting
+    # either pattern turns this test red.
+    path_only = [
+        "see [[../sessions/session-07-prep|the prep]]",
+        # The form an unaliased citation link de-links to (its target).
+        "Caz sent his body back (../sessions/session-04-recap).",
+    ]
+    paren_only = ["He swore the oath (session 12).", "It burned (session four, the recap)."]
+    path_rx = re.compile(r"\bsessions/session-\d+", re.IGNORECASE)
+    for s in path_only + paren_only:
+        _, t2 = csl.scan_text(s)
+        assert t2, f"a session citation must fail the gate: {s!r}"
+    for s in path_only:
+        assert all(path_rx.search(p) for _, p in csl.scan_text(s)[1]), s
+    for s in paren_only:
+        assert all(p.startswith("(") for _, p in csl.scan_text(s)[1]), s
+
+
+def test_ordinary_session_vocabulary_passes():
+    # Player-facing pages on the open-table wiki use 'session' as table
+    # vocabulary, and the Althas index uses it once; none of these is a citation.
+    for s in [
+        "## Big Questions (keep in mind every session)",
+        "one short rest a session; a long rest happens only at a sanctuary",
+        "A short Session 0 gets you one in an evening.",
+        "Sessions start and end at a safe sanctuary.",
+        "everyone plans the assault together out of session",
+        "Each session opens with a short recap of last week.",
+        "Grab the Session-0 walkthrough.",
+        "(Session 0 is optional for returning players.)",
+    ]:
+        t1, t2 = csl.scan_text(s)
+        assert not t1 and not t2, f"clean prose should not flag: {s!r} -> {t1} {t2}"
 
 
 if __name__ == "__main__":
