@@ -210,7 +210,11 @@ export default (() => {
         {imageSrc && (
           <figure class="infobox-figure">
             <img class="infobox-image" src={imageSrc} alt={title} />
-            {imageCaption && <figcaption class="infobox-caption">{imageCaption}</figcaption>}
+            {imageCaption && (
+              <figcaption class="infobox-caption">
+                {renderString(imageCaption, fileData.slug!, ctx.allSlugs)}
+              </figcaption>
+            )}
           </figure>
         )}
         {validKind && <span class="infobox-kind">{kindLabel(kind as string)}</span>}
