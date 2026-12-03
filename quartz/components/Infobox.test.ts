@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { register } from "node:module"
 import { test } from "node:test"
+import { h } from "preact"
 import { render } from "preact-render-to-string"
 import { FullSlug } from "../util/path"
 
@@ -18,40 +19,35 @@ register(
     ),
 )
 
+const PAGE = "locations/jesthaen/drinmery/convent-of-saint-trefan"
+
 const renderInfobox = async (frontmatter: Record<string, unknown>, allSlugs: string[]) => {
   const { default: InfoboxConstructor } = await import("./Infobox")
   const Infobox = InfoboxConstructor()
   const props = {
-    fileData: { slug: "locations/convent" as FullSlug, frontmatter },
+    fileData: { slug: PAGE as FullSlug, frontmatter },
     displayClass: undefined,
     ctx: { allSlugs: allSlugs as FullSlug[] },
   } as any
-  return render(<Infobox {...props} />)
+  return render(h(Infobox, props))
 }
+
+const CAPTION = "Saint [[trefan|Trefan]]'s Lorekeeper"
 
 test("caption wikilink to a public page renders as a link, not raw text", async () => {
   const html = await renderInfobox(
-    {
-      title: "Convent",
-      image: "convent.png",
-      image_caption: "Saint [[trefan|Trefan]]'s Lorekeeper",
-    },
-    ["locations/convent", "trefan"],
+    { title: "Convent", image: "convent.png", image_caption: CAPTION },
+    [PAGE, "npcs/trefan"],
   )
   assert.doesNotMatch(html, /\[\[/)
-  assert.match(html, /<a href="[^"]*trefan" class="internal">Trefan<\/a>/)
-  assert.match(html, /Saint <a /)
+  assert.match(html, /Saint <a href="\.\.\/\.\.\/\.\.\/npcs\/trefan" class="internal">Trefan<\/a>/)
   assert.match(html, /<\/a>(&#39;|')s Lorekeeper/)
 })
 
 test("caption wikilink to a page not on the site degrades to its display text", async () => {
   const html = await renderInfobox(
-    {
-      title: "Convent",
-      image: "convent.png",
-      image_caption: "Saint [[trefan|Trefan]]'s Lorekeeper",
-    },
-    ["locations/convent"],
+    { title: "Convent", image: "convent.png", image_caption: CAPTION },
+    [PAGE],
   )
   assert.doesNotMatch(html, /\[\[/)
   assert.doesNotMatch(html, /<a /)
@@ -61,7 +57,7 @@ test("caption wikilink to a page not on the site degrades to its display text", 
 test("plain caption renders unchanged", async () => {
   const html = await renderInfobox(
     { title: "Convent", image: "convent.png", image_caption: "the north gate" },
-    ["locations/convent"],
+    [PAGE],
   )
   assert.match(html, /<figcaption class="infobox-caption">the north gate<\/figcaption>/)
 })
