@@ -2,7 +2,17 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 import { composeCompound, compoundGlyphBoxes } from "./compose"
 import { SIGILS } from "./sigils.gen"
-import { CirclePlacement, CompoundSeal, LINK_TYPES, Seal, defaultSeal, isValidCompound } from "./types"
+import { int, pick, randomSeal, rng } from "./fuzz"
+import {
+  AUX_PLACEMENTS,
+  CirclePlacement,
+  CompoundSeal,
+  LINK_TYPES,
+  MAX_CIRCLES,
+  Seal,
+  defaultSeal,
+  isValidCompound,
+} from "./types"
 
 // A link between two circles that share a center (core, concentric, inside) sits in
 // an empty ring gap. It must lie wholly inside that gap, so it crosses no ring line:
@@ -141,4 +151,64 @@ test("with a satellite beside the core, shared-center links still cross no ring"
       }
     }
   }
+})
+
+// A satellite (beside) link sits on the spoke between the core and the satellite.
+// When a glyph blocks that spot, the resolver slides the link to a nearby radius
+// or angle; the new spot must still clear every ring line, the satellite's own
+// ring included (debugger #79: a Disperse sigil pushed out to 1.1x the spoke
+// radius sat on the third satellite's ring). Found by a seeded fuzz; this is the
+// smallest case kept from it.
+test("a satellite link pushed off its spoke still crosses no ring", () => {
+  const core: Seal = {
+    heart: { element: "nature-water", mode: "create", wrap: "loop" },
+    daggers: [
+      { dagger: "movement-directional", mod: "shape-sphere", count: 2, placement: "directional" },
+      { dagger: "movement-directional", mod: "senses", count: 5, placement: "directional" },
+      { dagger: "movement-directional", mod: "delay", count: 7, placement: "directional" },
+    ],
+    ring: { plain: false, targets: ["thought", "sensed"], qualifiers: ["nature-blank"], trigger: "casters-will" },
+  }
+  const third: Seal = {
+    heart: { element: "nature-light", mode: "create", wrap: "reset" },
+    daggers: [
+      { dagger: "disperse", mod: "shape-teardrop", count: 6, placement: "directional" },
+      { dagger: "grasp", mod: "none", count: 3, placement: "symmetric" },
+      { dagger: "seek", mod: "shape-teardrop", count: 7, placement: "directional" },
+    ],
+    ring: { plain: false, targets: ["thought"], qualifiers: ["nature-air"], trigger: "casters-will" },
+  }
+  assertLinksClearRings({
+    circles: [
+      { seal: core, placement: "core" },
+      { seal: defaultSeal(), placement: "beside" },
+      { seal: defaultSeal(), placement: "beside" },
+      { seal: third, placement: "beside" },
+    ],
+    links: [
+      { type: "transfer", from: 1, to: 0 },
+      { type: "transfer", from: 2, to: 0 },
+      { type: "disperse", from: 3, to: 0 },
+    ],
+  })
+})
+
+// Random seals in editor-built compounds (every auxiliary linked to the core),
+// every placement mixed: no link ever crosses a ring line.
+test("fuzz: 3000 editor-built compounds, no link crosses a ring", () => {
+  const r = rng(53)
+  let checked = 0
+  while (checked < 3000) {
+    const n = int(r, 2, MAX_CIRCLES)
+    const circles = Array.from({ length: n }, (_, i) => ({
+      seal: randomSeal(r),
+      placement: i === 0 ? ("core" as const) : pick(r, AUX_PLACEMENTS),
+    }))
+    const links = circles.slice(1).map((_, i) => ({ type: pick(r, LINK_TYPES), from: i + 1, to: 0 }))
+    const c: CompoundSeal = { circles, links }
+    if (!isValidCompound(c)) continue
+    assertLinksClearRings(c)
+    checked++
+  }
+  assert.equal(checked, 3000)
 })

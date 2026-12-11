@@ -808,9 +808,39 @@ function linkBox(edge: CompoundSeal["links"][number], frames: Frame[], u: string
   }
 }
 
-// Place the link sigils so no link overlaps a glyph or another link. Each link
-// starts at its natural spot (linkBox) and, if that is blocked, tries a small
-// fan of nearby radii and angles until it finds a clear spot. The canvas is
+// The ring lines ringStrokes draws for one circle, as (centre, radius).
+function ringRadii(f: Frame, seal: Seal): { cx: number; cy: number; r: number }[] {
+  const radii = seal.ring.plain ? [f.ringPlain] : [f.ringOuter, f.ringInner]
+  return radii.map((r) => ({ cx: f.cx, cy: f.cy, r }))
+}
+
+// A link must stay this far from a ring line: half the 4-5 px stroke plus room.
+const RING_CLEAR = 8
+
+// True when a glyph's drawn box comes within RING_CLEAR of this ring line, that
+// is, when the ring's radius falls between the box's nearest and farthest
+// distance from the ring's centre (widened by RING_CLEAR on both sides).
+function onRing(b: Box, g: { cx: number; cy: number; r: number }): boolean {
+  const { w, h } = drawnWH(b.key, b.target, b.fit)
+  const hw = w / 2
+  const hh = h / 2
+  const rot = (b.rot * Math.PI) / 180
+  const c = Math.cos(rot)
+  const s = Math.sin(rot)
+  // The ring centre in the box's own unrotated frame.
+  const dx = g.cx - b.cx
+  const dy = g.cy - b.cy
+  const lx = dx * c + dy * s
+  const ly = -dx * s + dy * c
+  const near = Math.hypot(lx - Math.max(-hw, Math.min(hw, lx)), ly - Math.max(-hh, Math.min(hh, ly)))
+  const far = Math.max(...[[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([x, y]) => Math.hypot(lx - x, ly - y)))
+  return g.r > near - RING_CLEAR && g.r < far + RING_CLEAR
+}
+
+// Place the link sigils so no link overlaps a glyph or another link, or crosses
+// a ring line. Each link starts at its natural spot (linkBox) and, if that is
+// blocked, tries a small fan of nearby radii and angles until it finds a clear
+// spot. The canvas is
 // large and links are few (at most MAX_CIRCLES - 1), so a clear spot always
 // exists. Only the position moves; the arrow keeps its authored rotation.
 function resolvedLinkBoxes(compound: CompoundSeal, frames: Frame[], glyphs: Box[]): Box[] {
@@ -826,6 +856,12 @@ function resolvedLinkBoxes(compound: CompoundSeal, frames: Frame[], glyphs: Box[
   // shared-centre link slides around the empty ring gap to a free angle.
   const angleOffsets = [0]
   for (let d = 6; d <= 180; d += 6) angleOffsets.push(d, -d)
+  // Ring lines are strokes, not glyphs, so the glyph check alone lets a link
+  // that slides off its natural spot land on one (debugger #79: a satellite
+  // link pushed outward sat on that satellite's ring). Every candidate spot
+  // must clear every drawn ring line too. The core's arcs count as whole circles,
+  // which only rules out more spots, never fewer.
+  const rings = frames.flatMap((f, i) => ringRadii(f, compound.circles[i].seal))
 
   const placed: Box[] = []
   compound.links.forEach((e, i) => {
@@ -840,7 +876,9 @@ function resolvedLinkBoxes(compound: CompoundSeal, frames: Frame[], glyphs: Box[
       return { ...nat, cx: R * Math.sin(a), cy: -R * Math.cos(a), rot: angDeg + rotOffset }
     }
     const clear = (cand: Box) =>
-      !placed.some((p) => overlaps(p, cand)) && !glyphs.some((g) => overlaps(g, cand))
+      !placed.some((p) => overlaps(p, cand)) &&
+      !glyphs.some((g) => overlaps(g, cand)) &&
+      !rings.some((g) => onRing(cand, g))
     let chosen: Box | null = null
     search: for (const rMul of [1, 1.1, 0.9, 1.22, 0.8, 1.34]) {
       for (const dDeg of angleOffsets) {
