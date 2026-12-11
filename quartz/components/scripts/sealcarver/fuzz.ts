@@ -23,7 +23,7 @@ import {
 
 // Seeded random seals and compounds for the fuzz suites (no-overlap, link seating).
 
-const WRAPS: HeartWrap[] = ["none", "loop", "reset"]
+export const WRAPS: HeartWrap[] = ["none", "loop", "reset"]
 
 // Small seeded PRNG so a failure is reproducible.
 export function rng(seed: number): () => number {

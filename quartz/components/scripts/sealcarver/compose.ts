@@ -817,6 +817,11 @@ function ringRadii(f: Frame, seal: Seal): { cx: number; cy: number; r: number }[
 // A link must stay this far from a ring line: half the 4-5 px stroke plus room.
 const RING_CLEAR = 8
 
+// A satellite link's sizes (sigil width), largest first, and how far (deg) it
+// may slide off its own spoke before the resolver widens the search.
+const SAT_LINK_TARGETS = [92, 80, 70, 60, 50]
+const SAT_LINK_CONE = 30
+
 // True when a glyph's drawn box comes within RING_CLEAR of this ring line, that
 // is, when the ring's radius falls between the box's nearest and farthest
 // distance from the ring's centre (widened by RING_CLEAR on both sides).
@@ -832,17 +837,27 @@ function onRing(b: Box, g: { cx: number; cy: number; r: number }): boolean {
   const dy = g.cy - b.cy
   const lx = dx * c + dy * s
   const ly = -dx * s + dy * c
-  const near = Math.hypot(lx - Math.max(-hw, Math.min(hw, lx)), ly - Math.max(-hh, Math.min(hh, ly)))
-  const far = Math.max(...[[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([x, y]) => Math.hypot(lx - x, ly - y)))
+  const near = Math.hypot(
+    lx - Math.max(-hw, Math.min(hw, lx)),
+    ly - Math.max(-hh, Math.min(hh, ly)),
+  )
+  const far = Math.max(
+    ...[
+      [-hw, -hh],
+      [hw, -hh],
+      [hw, hh],
+      [-hw, hh],
+    ].map(([x, y]) => Math.hypot(lx - x, ly - y)),
+  )
   return g.r > near - RING_CLEAR && g.r < far + RING_CLEAR
 }
 
 // Place the link sigils so no link overlaps a glyph or another link, or crosses
 // a ring line. Each link starts at its natural spot (linkBox) and, if that is
 // blocked, tries a small fan of nearby radii and angles until it finds a clear
-// spot. The canvas is
-// large and links are few (at most MAX_CIRCLES - 1), so a clear spot always
-// exists. Only the position moves; the arrow keeps its authored rotation.
+// spot. Links are few (at most MAX_CIRCLES - 1); if no nearby spot is clear,
+// the link is parked in the outer margin. Only the position (and, near a
+// satellite's spoke, the size) changes; the arrow keeps its authored rotation.
 function resolvedLinkBoxes(compound: CompoundSeal, frames: Frame[], glyphs: Box[]): Box[] {
   // Radius that clears every glyph: past this, the outer margin is empty, so a
   // link parked there is guaranteed not to touch any glyph.
@@ -879,16 +894,39 @@ function resolvedLinkBoxes(compound: CompoundSeal, frames: Frame[], glyphs: Box[
       !placed.some((p) => overlaps(p, cand)) &&
       !glyphs.some((g) => overlaps(g, cand)) &&
       !rings.some((g) => onRing(cand, g))
+    const rMuls = [1, 1.1, 0.9, 1.22, 0.8, 1.34]
     let chosen: Box | null = null
-    search: for (const rMul of [1, 1.1, 0.9, 1.22, 0.8, 1.34]) {
-      for (const dDeg of angleOffsets) {
-        const cand = at(R0 * rMul, baseAngDeg + dDeg)
-        if (clear(cand)) {
-          chosen = cand
-          break search
+    // A satellite link belongs on its own spoke, between the core and that
+    // satellite: slid far round the circle it reads as a link to another
+    // satellite. So it first tries spots near its spoke, shrinking the sigil
+    // (as a shared-centre link is sized to its gap) before it widens the angle.
+    const f = frames[e.from]
+    const t = frames[e.to]
+    if (Math.hypot(t.cx - f.cx, t.cy - f.cy) >= 5) {
+      spoke: for (const target of SAT_LINK_TARGETS) {
+        for (const rMul of rMuls) {
+          for (let d = 0; d <= SAT_LINK_CONE; d += 3) {
+            for (const dDeg of d ? [d, -d] : [0]) {
+              const cand = { ...at(R0 * rMul, baseAngDeg + dDeg), target }
+              if (clear(cand)) {
+                chosen = cand
+                break spoke
+              }
+            }
+          }
         }
       }
     }
+    if (!chosen)
+      search: for (const rMul of rMuls) {
+        for (const dDeg of angleOffsets) {
+          const cand = at(R0 * rMul, baseAngDeg + dDeg)
+          if (clear(cand)) {
+            chosen = cand
+            break search
+          }
+        }
+      }
     if (!chosen) {
       // Nothing anywhere near was clear (rare). Park it in the empty outer margin
       // at an angle spread by link index, keeping it radial.

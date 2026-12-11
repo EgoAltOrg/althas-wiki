@@ -1,14 +1,13 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { firstOverlap } from "./compose"
-import { randomCompound, randomSeal, rng } from "./fuzz"
+import { WRAPS, randomCompound, randomSeal, rng } from "./fuzz"
 import {
   CompoundSeal,
   DAGGERS,
   DAGGER_MODS,
   DaggerId,
   DaggerMod,
-  HeartWrap,
   Placement,
   Seal,
   isValidCompound,
@@ -36,7 +35,6 @@ function assertClear(c: CompoundSeal): void {
 // --- Enumerated worst cases -------------------------------------------------
 
 const MODS: DaggerMod[] = DAGGER_MODS
-const WRAPS: HeartWrap[] = ["none", "loop", "reset"]
 
 test("worst case: three full dagger groups, every modifier, full ring band", () => {
   // 3 groups x count 8 = 24 daggers is the densest dagger ring the grammar allows.
