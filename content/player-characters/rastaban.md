@@ -23,9 +23,9 @@ A way too large and tall stature for any common humanoid, with long unkempt hair
 
 ## Abilities
 
-Rastaban possues knowledge on how to cast known Codex seals, that he copys to his notebook, and create new ones. He also revealed to the party his ability to heal using [[splendor-magic|Splendor Magic]].
+Rastaban possesses knowledge on how to cast known Codex seals, that he copys to his notebook, and create new ones. He also revealed to the party his ability to heal using [[splendor-magic|Splendor Magic]].
 
-###Known Codex Books
+### Known Codex Books
 
 Rastaban can cast seals from the Book of Ava and Book of Tyfar. He showed Uriel a seal he created that becomes a soft small light. He modified Greene's Warhammer with the seal of Power Push from the Book of Ava. In the library of [[fustierhall|Fustierhall]], he learned the seal of Slumber from the Book of Illiat.
 
@@ -39,7 +39,7 @@ Born on Oblatio 25, 343 VR. Ras travels as a Sinner on [[the-holy-see#The Pilgri
 
 ### Drinmery
 
-After the battle at the [[convent-of-saint-trefan|Convent of Saint Trefan]] on the night of Adventus 16, 366 VR, Ras took General [[immanuel-greene|Greene's]] warhammer, and he healed [[uriel-kenan|Uriel]], revealing he possued connection to [[splendor-magic|Splendor Magic]].
+After the battle at the [[convent-of-saint-trefan|Convent of Saint Trefan]] on the night of Adventus 16, 366 VR, Ras took General [[immanuel-greene|Greene's]] warhammer, and he healed [[uriel-kenan|Uriel]], revealing he possessed connection to [[splendor-magic|Splendor Magic]].
 
 ### Fustierhall
 
