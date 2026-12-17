@@ -4,6 +4,11 @@ title: Changelog
 
 What's new on the wiki, most recent first.
 
+## 2026-12-17
+
+- **[[rastaban|Rastaban]].** Ras's page now carries his player's own account: how he looks, the Codex seals he casts and the books they come from, his healing through [[splendor-magic|Splendor Magic]], and who he is to [[uriel-kenan|Uriel]] and [[caz-the-wanderer|Caz]].
+- **New portraits.** [[edrion-voldis|Edrion Voldis]] and [[valthis-voldis|Valthis Voldis]] have portraits, and Queen [[valis-voldis|Valis Voldis]] has a new one. Edrion and Valis each gain a second picture.
+
 ## 2026-11-29
 
 - **Session four.** The [[chronicle|Chronicle]] now runs to Adventus 26, 366 VR, and the arc of the old road south has its name: Larder's Lullaby. [[fustierhall|Fustierhall]] tells the party's night in the manor, and the pages of [[caz-the-wanderer|Caz]], [[d-the-bard|D]] and the player characters gain their own Fustierhall stories.

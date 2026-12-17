@@ -10,7 +10,7 @@ born: 343 VR
 image: rastaban.png
 ---
 
-**Summary**: Player character. A [[giants|Giant]] who is a [[codex-magic|Codex Caster]] and a [[the-holy-see#The Pilgrimage of Penitence|Sinner]] who is capable of [[splendor-magic|Splendor Magic]].
+**Summary**: Player character. A [[giants|Giant]] [[codex-magic|Codex caster]] and a [[the-holy-see#The Pilgrimage of Penitence|Sinner]] who can also cast [[splendor-magic|Splendor Magic]].
 
 ---
 
@@ -19,15 +19,15 @@ image: rastaban.png
 
 ## Appearance
 
-A way too large and tall stature for any common humanoid, with long unkempt hair. A strong body, not created by discipline but yes a hard life. His left eye hidden under a decorated headband, right arm missing and loose clothes that don’t match. Usually an insecure curved posture, trying to hide his ancestry and seem less intimidating.
+Far too large and tall for any common humanoid, with long, unkempt hair. His body is strong, built not by discipline but by a hard life. A decorated headband hides his left eye, his right arm is missing, and his loose clothes don't match. He usually stands with an insecure, hunched posture, trying to hide his ancestry and seem less intimidating.
 
 ## Abilities
 
-Rastaban possues knowledge on how to cast known Codex seals, that he copys to his notebook, and create new ones. He also revealed to the party his ability to heal using [[splendor-magic|Splendor Magic]].
+Rastaban knows how to cast known Codex seals, which he copies into his notebook, and how to create new ones. He has also revealed to the party that he can heal using [[splendor-magic|Splendor Magic]].
 
-###Known Codex Books
+### Known Codex Books
 
-Rastaban can cast seals from the Book of Ava and Book of Tyfar. He showed Uriel a seal he created that becomes a soft small light. He modified Greene's Warhammer with the seal of Power Push from the Book of Ava. In the library of [[fustierhall|Fustierhall]], he learned the seal of Slumber from the Book of Illiat.
+Rastaban can cast seals from the Book of Ava and the Book of Tyfar. He showed [[uriel-kenan|Uriel]] a seal of his own making that becomes a small, soft light. He modified [[immanuel-greene|Greene's]] warhammer with the Power Push seal from the Book of Ava. In the library of [[fustierhall|Fustierhall]], he learned the Slumber seal from the Book of Illiat.
 
 ### Character
 
@@ -39,7 +39,7 @@ Born on Oblatio 25, 343 VR. Ras travels as a Sinner on [[the-holy-see#The Pilgri
 
 ### Drinmery
 
-After the battle at the [[convent-of-saint-trefan|Convent of Saint Trefan]] on the night of Adventus 16, 366 VR, Ras took General [[immanuel-greene|Greene's]] warhammer, and he healed [[uriel-kenan|Uriel]], revealing he possued connection to [[splendor-magic|Splendor Magic]].
+After the battle at the [[convent-of-saint-trefan|Convent of Saint Trefan]] on the night of Adventus 16, 366 VR, Ras took General [[immanuel-greene|Greene's]] warhammer, and he healed [[uriel-kenan|Uriel]], revealing his connection to [[splendor-magic|Splendor Magic]].
 
 ### Fustierhall
 
@@ -49,8 +49,8 @@ In the library of [[fustierhall|Fustierhall]], among books on Codex seals, divin
 
 ## Relationships
 
-- **[[uriel-kenan|Uriel Kenan]]**: the inquisitor responsible for Ras.
-- **[[caz-the-wanderer|Caz]]**: a stranger that terrifies him.
+- **[[uriel-kenan|Uriel Kenan]]**: the Inquisitor in charge of Ras.
+- **[[caz-the-wanderer|Caz]]**: a stranger who terrifies him.
 
 ## Related pages
 

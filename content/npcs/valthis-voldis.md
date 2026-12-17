@@ -8,6 +8,7 @@ house: "[[house-voldis|House Voldis]]"
 nation: "[[voldaen|Voldaen]]"
 allegiance: "[[voldaen|Voldaen]]"
 died: 334 VR
+image: valthis-voldis.jpg
 ---
 
 **Summary**: King of [[voldaen|Voldaen]], father of [[edrion-voldis|Edrion Voldis]]. Assassinated in 334 VR, shortly after his son's death fighting [[the-ophanim|the Ophanim]], leaving a child heir to the throne.
